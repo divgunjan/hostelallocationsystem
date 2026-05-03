@@ -35,16 +35,35 @@ class ExchangeStudent(Student):
         return (0, -self.cgpa, self.appliedAt)
 
 class Senior(Student):
-    ...
+    def priority(self):
+        return (1, -self.cgpa, self.appliedAt)
 
 class Junior(Student):
-    ...
+    def priority(self):
+        return (2, -self.cgpa, self.appliedAt)
 
 class Room(ABC):
+    def __init__(self, roomId, capacity, gender, departmentTag):
+        self.roomId = roomId
+        self.capacity = capacity
+        self.gender = gender
+        self.departmentTag = departmentTag
+        self.occupants: List[str] = []
+        self.waitlist : list = []
 
-    
+        def isFull(self):
+            def __init__(self, roomId, gender, departmentTag):
+                # super method
+                ...
 
-class Room:
+class SingleRoom(Room):
+    ...
+
+class SharedRoom(Room):
+    ...
+
+
+# class Room:
     # def Hostel(self):
     #     pass
 
