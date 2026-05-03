@@ -1,5 +1,8 @@
 from typing import List
 
+def swap(x:int,y:int):
+    return y,x
+
 class Student:
     def __init__(self, studentId, roomId, departmentTag, gender, capacity, isAvailable:bool):
         self.studentId = studentId
@@ -35,6 +38,8 @@ class Room:
 
     def applyForRoom(self,studentId,roomId):
         room = self.rooms.get(roomId)
+        # debug: print the type of studentId
+        print(f"type of studentId: {type(studentId)}")
         if not room:
             print("Room not found")
             return
@@ -52,7 +57,6 @@ class Room:
         #     self.rooms[roomId] = studentId #roomId:studentId
         #     student.append(self.occupants)
             
-    
     def cancelAllocation(self, roomId, studentId):
         room = self.rooms.get(roomId)
 
@@ -82,25 +86,23 @@ class Room:
 
         #if roomId of student1 != roomId of student2, then swap
         
+        # temp:int = 0
         if student1 != student2:
-            if len(student1.occupants) <= len(student2.occupants) or len(student1.occupants)>=len(student2.occupants):
-                try:
-                    temp:int=student1
-                    student1 = student2
-                    student2 = temp
-                except:
-                    raise Exception(f"Either of the room capacities have been violated.")
-                
-            else:
-                ...
-        '''
-        but if a room has 3 beds and another has 2 and one of the students in each wishes to swap, then what?
-        hence, only a student in room with 2 beds can change to a room with 3 beds
-        '''
+            if len(student1.occupants) == len(student2.occupants):
+                # temp = student1
+                # student1 = student2
+                # student2 = temp
+                swap(student1,student2)
 
-    def getWaitlist(roomId):
-        ...
+    def getWaitlist(self,studentId):
+        print(f"List of studentIds:\n")
+        for i in self.student_to_room[studentId]:
+            return i
 
-
-
-
+    def getRoomOccupants(self,roomId, StudentId):
+        room = self.rooms.get(roomId)
+        student = self.student_to_room.get(StudentId)
+        if len(room.occupants) is not None:
+            return student
+        else:
+            return f"Room is empty."
